@@ -1,138 +1,138 @@
-**Bank Analytics Project (MySQL, Excel, Power BI)**
+# Banco de Coco — Bank Transaction Analytics Project
 
-This is a beginner-friendly analytics project using MySQL, Excel, and Power BI to explore banking data.
-The project focuses on:
+End-to-end data analytics project covering SQL data preparation, Excel dashboard reporting, and Power BI interactive analytics — built on a multi-year bank transaction dataset spanning 2,000 customers across multiple countries and currencies.
 
-Customer behavior
+---
 
-Transactions
+## Project Structure
 
-Payment methods
-
-Country trends
-
-Completion and failure rates
-
-Monthly and yearly transaction activity
-
-This project shows end-to-end skills:
-
-data cleaning → EDA → dashboards.
-
-**Project Structure**
 ```
-Bank-Project/
-├── README.md 
+Banco-de-Coco/
+├── README.md                       # This file
 │
 ├── data/ 
 │     ├── Customer.csv
 │     └── Finance.csv
 │
-├── MySQL/
+├── MySQL/                          # Data cleaning, preparation & exploratory analysis (MySQL)
 │     ├── README.md
 │     ├── Bank_SQL_EDA.sql
 │     ├── Screenshots/
 │          ├── Alter Datetypes.png
 │          ├── Average % Rate.png
-│          └── Duplicate.png
+│          ├── Duplicate.png
+│          ├── Monthly Transaction Growth.png
+│          └── NewUserJoined.png
 │          
-├── Excel/
+├── Excel/                          # Excel dashboard — multi-year transaction insights
 │     ├── README.md
 │     ├── Bank.xlsx
 │     ├── Screenshots/
 │          ├── Dashboard.png
 │          └── Summary.png
 │     
-└── PowerBI/
+└── PowerBI/                        # Power BI interactive report with anomaly detection
       ├── README.md
       ├── BankTransact_Project_3.pbix
       └──  Screenshots/
           ├── Dashboard.png
           └── Experiment.png
 ```
-**What This Project Covers**
+---
 
-Cleaning customer and transaction data,
-Validating formats (dates, currencies, emails, phone numbers),
-Checking duplicates,
-Exploring payment methods,
-Analyzing completed vs failed transactions,
-Monthly and yearly trends,
-Country-level performance, and
-Building simple dashboards
+## Project Workflow
 
-**Tools Used**
+```
+Raw Data  →  SQL (Clean + EDA)  →  Excel (Static Dashboard)  →  Power BI (Interactive Report)
+```
 
-MySQL → data cleaning + EDA
+1. **SQL** — raw `bank` and `customer` tables are cleaned, deduplicated, and analyzed
+2. **Excel** — pivot tables and a visual dashboard summarize YoY trends and payment insights
+3. **Power BI** — an interactive report enables drill-down filtering, anomaly detection, and geographic analysis
 
-Excel → pivot analysis
+---
 
-Power BI → interactive dashboard
+## Dataset Overview
 
-**1. MySQL – Data Cleaning & EDA**
+The dataset covers bank transactions from **2019 to 2025** across the following dimensions:
 
-The SQL section includes:
+| Dimension | Values |
+|---|---|
+| Customers | 2,000 unique customers |
+| Countries | USA, UK, Canada, Australia, France, Germany |
+| Currencies | USD, GBP, EUR, AUD, CAD |
+| Payment Methods | Credit Card, Debit Card, Bank Transfer |
+| Transaction Status | Completed, Pending, Failed |
 
-Converting dates
+**Bank table fields:** TransactionID, CustomerID, TransactionDate, Amount, Currency, PaymentMethod, Status
 
-Fixing column formats
+**Customer table fields:** CustomerID, FirstName, LastName, Email, Phone, Country, JoinDate
 
-Removing inconsistent fields
+---
 
-Checking duplicates
+## File Summaries
 
-Country comparison
+### `Bank_SQL_EDA.sql`
+MySQL script for the full data preparation and EDA pipeline:
+- Schema creation (`banking`) and data type corrections
+- Duplicate detection using `ROW_NUMBER() OVER(PARTITION BY ...)`
+- Data standardization checks (field lengths, distinct values, whitespace)
+- Analytical queries covering payment method usage, customer growth trends, MoM/YoY transaction growth, and country/currency performance breakdowns
 
-Payment method analysis
+→ See [README.md](README.md) for full documentation
 
-Completion vs failure analysis
+---
 
-Monthly / yearly joins
+### `Bank.xlsx`
+Excel workbook — **Banco de Coco: Multi-Year Transaction Insights by Currency and Country**
 
-Customer distribution
+Contains 8 sheets including raw data, pivot tables, and a visual dashboard. Key metrics:
+- YoY % transaction trend
+- Annual payment method usage share
+- Total annual amount transacted
+- Transaction status rates (Completed, Pending, Failed) by payment method
+- Currency circulation distribution
 
-**See: /MySQL/README.md**
+**Key finding:** 2025 transaction volume declined 5.55%; Australia and Germany are the only countries showing growth.
 
-**2. Excel – Summary Dashboard**
+→ See [README.md](README.md) for full documentation
 
-The Excel file contains:
+---
 
-PivotTables
+### `BankTransact_Project_3.pbix`
+Power BI report with 2 pages — Dashboard and Tooltip_Insights.
 
-Simple charts
+Features 12 visuals including KPI cards, MoM combo chart, anomaly detection line chart, daily scatter chart, payment method bar chart, and a geographic map. Slicers for Year, Month, Currency, and Country enable cross-filtered drill-down across all visuals.
 
-Transaction counts
+**Anomaly detection:** Flags days where transaction volume or amount exceeds 1.5× the daily average using DAX measures.
 
-Payment method summaries
+→ See [README.md](README.md) for full documentation
 
-Monthly transaction trends
+---
 
-**See: /Excel/README.md**
+## Key Findings Across the Project
 
-**3. Power BI – Interactive Banking Dashboard**
+| Area | Finding |
+|---|---|
+| Payment Methods | Debit Card is the most used (34.37%); Credit Card has the highest failure rate (33.20%) but fewest pending cases |
+| Geography | USA leads in transaction volume and amount; UK has the highest completion rate; France the lowest |
+| Customer Growth | New customer joins hit a minimum in 2022, then spiked sharply in 2023 |
+| Currency | USD is the most circulated currency across all transactions |
+| 2025 Trend | Overall transaction volume declined 5.55%; only Australia and Germany showed growth |
+| Anomalies | Days exceeding 1.5× average daily volume or amount are flagged for fraud/error review |
 
-The Power BI dashboard shows:
+---
 
-Customer profile
+## Tools Used
 
-Payment method usage
+| Tool | Purpose |
+|---|---|
+| MySQL 8.0 | Data cleaning, deduplication, EDA |
+| Microsoft Excel | Pivot analysis, static dashboard |
+| Power BI Desktop | Interactive analytics, DAX measures, anomaly detection |
+| DAX | Custom measures for KPIs, anomaly flags, MoM growth |
+| Power Query (M) | Data transformation within Power BI |
 
-Completed vs failed transactions
 
-Country-level performance
-
-Monthly / yearly transaction activity
-
-**See: /PowerBI/README.md**
-
-**Beginner Learnings**
-
-How to clean raw banking data
-
-How to explore customer and transaction patterns
-
-How to visualize banking KPIs
-
-How to use multiple tools in one project
-
-How to structure a GitHub portfolio repo
+## Author
+hire me, bitte
